@@ -1,5 +1,7 @@
 # Plan 001: Make the semantic-release pipeline target `master` and add a CI quality gate
 
+> Historical plan: the code is the reference.
+
 > **Executor instructions**: Follow this plan step by step. Run every
 > verification command and confirm the expected result before moving to the
 > next step. If anything in the "STOP conditions" section occurs, stop and

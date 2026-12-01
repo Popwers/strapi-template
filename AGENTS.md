@@ -151,7 +151,7 @@ Create `src/api/<name>/` with `content-types/<name>/schema.json`, `controllers`,
 
 ## Add a plugin
 
-Create `src/plugins/<name>/` and register it in `config/plugins.ts`. Docker builds need the plugin copied. The Dockerfile has a commented template.
+Create `src/plugins/<name>/` and register it in `config/plugins.ts`. The Dockerfile copies `src/` whole, so a plugin there needs no Docker change.
 
 ## Lint
 
