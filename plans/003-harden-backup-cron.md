@@ -1,5 +1,7 @@
 # Plan 003: Harden the backup cron — streamed uploads, non-blocking exports, encrypted archives, configurable enablement
 
+> Historical plan: the code is the reference.
+
 > **Executor instructions**: Follow this plan step by step. Run every
 > verification command and confirm the expected result before moving to the
 > next step. If anything in the "STOP conditions" section occurs, stop and
