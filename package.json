@@ -16,7 +16,7 @@
     "test:e2e:ci": "e2e run --exclude-tag agent --reporter list,junit"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1169.0",
+    "@aws-sdk/client-s3": "^3.1182.0",
     "@strapi/data-transfer": "5.64.0",
     "@strapi/plugin-sentry": "5.64.0",
     "@strapi/plugin-users-permissions": "5.64.0",
@@ -28,24 +28,24 @@
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.30.6",
     "sharp": "^0.35.5",
-    "styled-components": "^6.6.0"
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
-    "@ai-sdk/xai": "^5.0.46",
-    "@e2e-dev/web": "^0.16.1",
+    "@ai-sdk/xai": "^5.0.53",
+    "@e2e-dev/web": "^0.17.1",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/git": "^11.0.1",
-    "@types/bun": "^1.4.4",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "ai": "^7.0.173",
-    "e2e": "^0.24.0",
+    "ai": "^7.0.186",
+    "e2e": "^0.26.0",
     "react-doctor": "^0.9.23",
     "semantic-release": "^25.0.9",
     "typescript": "^5",
     "vite": "^6.4.6",
-    "vite-plus": "1.7.0"
+    "vite-plus": "1.8.0"
   },
   "author": {
     "name": "Lionel Bataille"
@@ -80,7 +80,7 @@
       ]
     ]
   },
-  "packageManager": "npm@12.2.2",
+  "packageManager": "npm@12.2.3",
   "overrides": {
     "rollup": "4.66.0",
     "koa-body": {
