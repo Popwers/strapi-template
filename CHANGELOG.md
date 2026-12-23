@@ -1,3 +1,10 @@
+## [2.0.2](https://github.com/Popwers/strapi-template/compare/v2.0.1...v2.0.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** upgrade Strapi to 5.67.0 and patch vulnerable transitive deps ([c8a1b28](https://github.com/Popwers/strapi-template/commit/c8a1b28c049ec9f40aae91b31eba6ce8e488101b))
+
 ## [2.0.1](https://github.com/Popwers/strapi-template/compare/v2.0.0...v2.0.1) (2026-11-26)
 
 
