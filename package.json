@@ -17,12 +17,12 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1182.0",
-    "@strapi/data-transfer": "5.64.0",
-    "@strapi/plugin-sentry": "5.64.0",
-    "@strapi/plugin-users-permissions": "5.64.0",
-    "@strapi/provider-email-nodemailer": "5.64.0",
-    "@strapi/provider-upload-aws-s3": "5.64.0",
-    "@strapi/strapi": "5.64.0",
+    "@strapi/data-transfer": "5.67.0",
+    "@strapi/plugin-sentry": "5.67.0",
+    "@strapi/plugin-users-permissions": "5.67.0",
+    "@strapi/provider-email-nodemailer": "5.67.0",
+    "@strapi/provider-upload-aws-s3": "5.67.0",
+    "@strapi/strapi": "5.67.0",
     "pg": "^8.23.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -88,6 +88,12 @@
     },
     "glob@13": "14.0.6",
     "@modelcontextprotocol/node": "2.1.2",
-    "@hono/node-server": "2.1.11"
+    "@hono/node-server": "2.1.11",
+    "axios@1.20.0": "^1.21.0",
+    "semver@^7": "^7.8.6",
+    "renderkid": {
+      "css-select": "^7.0.0",
+      "htmlparser2": "^12.0.0"
+    }
   }
 }
