@@ -21,11 +21,11 @@ Ready when `verify-strapi doctor` exits 0: `GET /_health` is HTTP 204, `GET /` w
 
 What launch does:
 
-1. Writes `/tmp/verify-strapi/state` and `run.env` (generated `APP_KEYS` / salts / JWT secrets, never committed, never printed).
+1. Writes `/tmp/verify-strapi/state` and `run.env` (generated `APP_KEYS` / salts / JWT secrets / `ENCRYPTION_KEY`, plus `PROXY=true` and `TRUST_CF_CONNECTING_IP=false`, never committed, never printed).
 2. Puts Postgres 18 binaries on `PATH` (`~/.local/opt/postgresql-*/bin` or `/usr/lib/postgresql/*/bin`).
 3. Runs `npm ci` if `node_modules/@strapi/strapi` is missing. Package manager is npm (`package-lock.json`). Its `prepare` script runs `vp config`, which points the clone's Git hooks at `.vite-hooks/` like `make install` does. The lockfile installs `@types/bun`. If that directory is still missing, launch copies `scaffolding/types-bun/` into `node_modules/@types/bun` with a `.verify-strapi-scaffold` marker so `strapi develop` can typecheck `tests/` (`bun:test`). Cleanup deletes that directory only when the marker is present. It does not change `package.json` or `package-lock.json`.
 4. Starts a **native** Postgres on `VERIFY_PGPORT` (default `5441`) with user/db `strapi_verify` / `strapi_verify` in `/tmp/verify-strapi/pgdata`. Does not use `docker compose` (compose pins container names `strapi-cms` / `strapi-cms-db` and host ports `1337` / `5432`).
-5. Unsets inherited `PORT` / `DATABASE_*` / `PUBLIC_URL` / `HOST` / `CORS_ORIGINS` (agent or CI shells may inject another stack's values). Exports disposable env only — **does not write repo `.env`**. `--cors-origins LIST` is the only way to give the app a `CORS_ORIGINS` value.
+5. Unsets inherited `PORT` / `DATABASE_*` / `PUBLIC_URL` / `HOST` / `CORS_ORIGINS` / `ENCRYPTION_KEY` / `PROXY` / `TRUST_CF_CONNECTING_IP` / `S3_UPLOAD_*` / `UPLOAD_LOCAL` / `SENTRY_*` / `SOURCE_COMMIT` / `BACKUP_*` (agent or CI shells may inject another stack's values). Exports disposable env only. **Does not write repo `.env`.** `--cors-origins LIST` is the only way to give the app a `CORS_ORIGINS` value.
 6. Starts `vp run dev` (falls back to `npm run dev`) which runs `strapi develop` from the repo root with `HOST=127.0.0.1`, `PORT=<http>`, `PUBLIC_URL=http://127.0.0.1:<http>`, `NODE_ENV=development`. Do not use `node --run dev` on Node 20 — that flag needs Node 22+. Backup cron in `src/index.ts` returns immediately in development; dummy `S3_*` values are never used.
 7. Waits until `GET /_health` is 204 (first boot compiles the admin SPA; budget 5 minutes).
 
@@ -102,9 +102,12 @@ Stable handles from this repo:
 | Generated username | response `user.username` matches `username_<12 hex chars>` (`src/extensions/users-permissions/helper.ts`) |
 | Extra register keys | `role`, `provider`, and a client `username` are dropped. The POST still returns 200 and a generated username. It does not return 400 |
 | Avatar | `POST /api/users/avatar` multipart field `files.avatar`. Anonymous and ungranted calls are 403 until the Authenticated role has `user.updateAvatar` |
-| Profile update | `PUT /api/users/:id` (numeric id). Owner may change `username`. `blocked`, `role`, `provider`, `confirmed`, and `passwordChangedAt` are stripped. Other users and anonymous callers get 403. A user whose role type is `admin` may update any id |
-| Password change | `POST /api/auth/change-password` (granted to Authenticated on a fresh database) returns a new `jwt`; every JWT issued in an earlier second then gets 401. A `password` sent through `PUT /api/users/:id` does the same and returns no token. So does an admin Content Manager edit of the user's password |
+| Profile update | `PUT /api/users/:id` (numeric id). Owner may change `username`. `blocked`, `role`, `provider`, `confirmed`, `passwordChangedAt`, and `resetPasswordRequestedAt` are stripped. Other users and anonymous callers get 403. A user whose role type is `admin` may update any id |
+| Password change | `POST /api/auth/change-password` (granted to Authenticated on a fresh database) returns a new `jwt`; every JWT issued in an earlier second then gets 401. A `password` sent through `PUT /api/users/:id` does the same and returns no token. So does an admin Content Manager edit of the user's password. Reset codes from `/api/auth/forgot-password` expire after 1 hour (`400` `Incorrect code provided` on expired, unstamped, or unknown codes) |
 | CORS | `Access-Control-Allow-Origin` is echoed only for an origin in `CORS_ORIGINS` (unset: `http://localhost:4321`). A foreign `Origin` gets no such header. Read headers with `--out-headers` |
+| Security headers | Every response carries `Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()` (`src/middlewares/permissions-policy.ts`) and omits `Strict-Transport-Security` (`hsts: false` in `config/middlewares.ts`) |
+| Robots | `GET /robots.txt` returns `200` with `User-agent: *` and `Disallow: /` (`public/robots.txt`) |
+| Member writes guard | Document Service middleware (`src/extensions/users-permissions/member-writes.ts`) blocks non-admin users-permissions writes from pointing a user relation at or populating another account (`403`). `src/api/` ships empty in the template, so it applies when a consumer adds content types |
 | User content-type label | Content-Manager display name `Utilisateur` |
 | Admin locales | `fr`, `fr-FR`, `en` (`src/admin/app.tsx`) |
 | Default REST page | `defaultLimit` 25, `maxLimit` 100 (`config/api.ts`) |

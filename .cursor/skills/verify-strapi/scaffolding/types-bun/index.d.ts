@@ -1,6 +1,5 @@
 /**
- * Minimal `bun:test` typings for verify-strapi launch.
- * The lockfile does not install `@types/bun`; `strapi develop` typechecks `tests/` anyway.
+ * Fallback `bun:test` typings for verify-strapi launch when `@types/bun` is missing from `node_modules`.
  */
 declare module 'bun:test' {
 	interface ExpectMatchers {
@@ -22,7 +21,16 @@ declare module 'bun:test' {
 		not: ExpectMatchers;
 	}
 
+	interface TestFn {
+		(name: string, fn: () => void | Promise<void>): void;
+		each<T>(cases: readonly T[]): (name: string, fn: (value: T) => void | Promise<void>) => void;
+	}
+
 	export function describe(name: string, fn: () => void): void;
-	export function test(name: string, fn: () => void | Promise<void>): void;
+	export const test: TestFn;
+	export function beforeAll(fn: () => void | Promise<void>): void;
+	export function afterAll(fn: () => void | Promise<void>): void;
+	export function beforeEach(fn: () => void | Promise<void>): void;
+	export function afterEach(fn: () => void | Promise<void>): void;
 	export function expect(actual: unknown): ExpectMatchers;
 }
