@@ -27,7 +27,8 @@ Preconditions:
 - **Followed landing.** Follow the redirect. Run `verify-strapi http GET /`. Final URL ends with `/admin` and the body contains `Strapi`.
 - **Admin shell.** Open the admin path directly. Run `verify-strapi http GET /admin`. Status is `200` and the body contains `Strapi`.
 - **Health stays put.** Probe health without following redirects. Run `verify-strapi http GET /_health --no-follow`. Status is `204` and there is no `Location: /admin`.
-- **Painted frame.** Capture the admin chrome. Run `verify-strapi screenshot --path proof/root-redirect/admin.png --url /admin`. The PNG shows the Strapi welcome or login screen.
+- **Painted frame.** Capture the admin chrome. Run `verify-strapi screenshot --path .cursor/skills/verify-strapi/proof/root-redirect/admin.png --url /admin`. The PNG shows the Strapi welcome or login screen.
+- **Security headers and robots.** Inspect `--out-headers` from `GET / --no-follow`: `Permissions-Policy` is `camera=(), geolocation=(), microphone=(), payment=(), usb=()` and `Strict-Transport-Security` is absent (`hsts: false`). Run `verify-strapi http GET /robots.txt`: status is `200` with `User-agent: *` and `Disallow: /`.
 - **Proof.** Save unfollowed `/` headers, unfollowed `/index.html` headers, `/admin` excerpt, `/_health` status, the screenshot, and `manifest.json` under `proof/root-redirect/`. The artifacts show 302 `/admin` for both HTML entry points and 204 for health.
 
 ## Gotchas
