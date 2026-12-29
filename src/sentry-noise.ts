@@ -29,7 +29,7 @@ export const isRefusedRequestError = (name: string | undefined): boolean =>
  * failed login, an expired token. Those are 400s, not bugs.
  *
  * `@strapi/plugin-sentry` captures an error thrown out of a Koa request and, with `sendMetadata`,
- * attaches the request to the event (`parseRequest`). `sendError` in `src/sentry.ts` forwards the
+ * attaches the request's method and path to the event. `sendError` in `src/sentry.ts` forwards the
  * errors our own code caught (lifecycles, services) without a request, so a
  * `ValidationError` raised there still reaches Sentry.
  * @param name - The error name, from the original exception or the event.
