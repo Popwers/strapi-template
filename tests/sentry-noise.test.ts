@@ -353,7 +353,7 @@ describe('Sentry plugin with the CMS beforeSend', () => {
 			expect(event?.request).toMatchObject({ method: 'POST', url: `${baseUrl}/bug` });
 		});
 
-		test('reports the request method and path only, and the user id only', async () => {
+		test('reports the request method and path only, and no user', async () => {
 			raise('/bug', (ctx) => {
 				// What a body parser and an authenticated user leave on the request Sentry parses.
 				Object.assign(ctx.request, {
@@ -373,7 +373,7 @@ describe('Sentry plugin with the CMS beforeSend', () => {
 			const [event] = reportedErrors();
 			expect(event?.exception?.values?.[0]).toMatchObject({ value: 'Lost the database connection' });
 			expect(event?.request).toEqual({ method: 'POST', url: `${baseUrl}/bug` });
-			expect(event?.user).toEqual({ id: 7 });
+			expect(event?.user).toBeUndefined();
 		});
 
 		test('reports a BadRequestError that only contains Malicious Path', async () => {

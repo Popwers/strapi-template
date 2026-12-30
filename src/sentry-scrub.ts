@@ -1,7 +1,7 @@
 /**
- * The request Sentry attaches to an event. `@strapi/plugin-sentry` fills it with Koa's
- * `parseRequest`: headers (`Authorization`), cookies, the body (passwords, reset codes) and the
- * query string (confirmation tokens). Only the method and the path survive the scrub.
+ * The request Sentry attaches to an event. `@strapi/plugin-sentry` fills it with the method and the
+ * path; any other field (headers, cookies, body, query string) must not reach Sentry, so only the
+ * method and the path survive the scrub.
  */
 interface ScrubbableRequest {
 	url?: string;
